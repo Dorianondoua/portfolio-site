@@ -427,6 +427,37 @@ const en = {
           "Bag, wishlist, and reviews built into the shopping experience",
         ],
       },
+      watche3: {
+        label: "Product showcase",
+        tagline: "Luxury meets precision.",
+        description:
+          "Watch Pro E-3 is a premium landing page for an analogue watch brand, with a bold typographic hero, a video gallery, a catalogue of four watch series, and an offers newsletter.",
+        metrics: ["4 watch series", "Video gallery", "Responsive design"],
+        overview:
+          "Watch Pro E-3 is a single-page showcase for a fictional analogue watch line. It combines oversized typography, product renders, and editorial photography to present the Precision, Elegance, Explorer, and Fusion series.",
+        challenge:
+          "Convey the craftsmanship and precision of a luxury timepiece on screen alone: an impactful first impression, a clear presentation of each series and its specs, and a smooth scroll-driven experience, all without a backend.",
+        goals: [
+          "Create a bold, premium visual identity around the product",
+          "Make the hero memorable with large typography and a floating product render",
+          "Present the four watch series and their specs (sapphire crystal, 41–43 mm cases)",
+          "Showcase the collection through a video gallery and lifestyle imagery",
+          "Drive engagement with catalogue, order, and newsletter calls to action",
+        ],
+        process: [
+          { title: "Art direction", desc: "Defined a high-contrast black, white, and signature orange palette with an oversized geometric display typeface." },
+          { title: "Hero & storytelling", desc: "Built a hero around the \"Pro E-3\" wordmark and product render, followed by a scroll-led narrative across gallery, products, and collection." },
+          { title: "Gallery & catalogue", desc: "Designed a video gallery with themed thumbnails and a product carousel for the four series." },
+          { title: "Responsive frontend", desc: "Built the page with Next.js and optimised WebP images, adapting the layout for desktop and mobile." },
+          { title: "Deployment", desc: "Deployed the site on Vercel for fast global delivery." },
+        ],
+        results: [
+          "Live on watch-e3.vercel.app",
+          "Four watch series presented in a product carousel",
+          "Video gallery and editorial \"Timeless collection\" section",
+          "Frontend-only showcase: no backend, payment flow, or business logic",
+        ],
+      },
     },
   },
 
@@ -880,6 +911,37 @@ const fr: Dict = {
           "Un procédé de traçabilité et de logistique en six étapes",
           "Des capacités d'export vers 15 ports depuis Douala et Kribi",
           "Un parcours de demande de devis conçu autour d'une réponse sous 24 h",
+        ],
+      },
+      watche3: {
+        label: "Vitrine produit",
+        tagline: "Le luxe rencontre la précision.",
+        description:
+          "Watch Pro E-3 est une landing page premium pour une marque de montres analogiques, avec un hero typographique percutant, une galerie vidéo, un catalogue de quatre séries et une newsletter d'offres.",
+        metrics: ["4 séries de montres", "Galerie vidéo", "Design responsive"],
+        overview:
+          "Watch Pro E-3 est un site vitrine one-page pour une gamme fictive de montres analogiques. Il associe une typographie surdimensionnée, des rendus produit et une photographie éditoriale pour présenter les séries Precision, Elegance, Explorer et Fusion.",
+        challenge:
+          "Transmettre le savoir-faire et la précision d'une montre de luxe uniquement à l'écran : une première impression forte, une présentation claire de chaque série et de ses caractéristiques, et une expérience de défilement fluide, le tout sans backend.",
+        goals: [
+          "Créer une identité visuelle forte et premium autour du produit",
+          "Rendre le hero mémorable grâce à une typographie XXL et un rendu produit flottant",
+          "Présenter les quatre séries et leurs caractéristiques (verre saphir, boîtiers 41–43 mm)",
+          "Mettre en valeur la collection via une galerie vidéo et des visuels lifestyle",
+          "Favoriser l'engagement avec des appels à l'action catalogue, commande et newsletter",
+        ],
+        process: [
+          { title: "Direction artistique", desc: "Définition d'une palette contrastée noir, blanc et orange signature, avec une typographie géométrique surdimensionnée." },
+          { title: "Hero et narration", desc: "Construction d'un hero autour du logotype « Pro E-3 » et du rendu produit, suivi d'un récit au défilement : galerie, produits, collection." },
+          { title: "Galerie et catalogue", desc: "Conception d'une galerie vidéo avec vignettes thématiques et d'un carrousel produit pour les quatre séries." },
+          { title: "Frontend responsive", desc: "Développement avec Next.js et des images WebP optimisées, avec une mise en page adaptée ordinateur et mobile." },
+          { title: "Mise en ligne", desc: "Déploiement du site sur Vercel pour une diffusion rapide." },
+        ],
+        results: [
+          "En ligne sur watch-e3.vercel.app",
+          "Quatre séries de montres présentées dans un carrousel produit",
+          "Galerie vidéo et section éditoriale « Timeless collection »",
+          "Vitrine 100 % frontend : sans backend, paiement ni logique métier",
         ],
       },
     },

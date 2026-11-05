@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight, Heart, BookOpen, Wallet, Wheat, IceCream, ShoppingBag } from "lucide-react";
+import { X, ArrowUpRight, Heart, BookOpen, Wallet, Wheat, IceCream, ShoppingBag, Watch } from "lucide-react";
 import { SpotlightCard } from "@/components/portfolio/premium";
 import { useLang } from "@/lib/i18n";
 import { getLenis } from "@/hooks/use-lenis";
@@ -122,6 +122,20 @@ const projectStatic: ProjectStatic[] = [
     github: "",
     demoUrl: null,
     live: "https://pullsod.vercel.app/",
+    isFrontendOnly: true,
+  },
+  {
+    id: "watche3",
+    index: "07",
+    title: "Watch Pro E-3",
+    accentColor: "#ff5a1f",
+    coverImage: "/logo/WATCH-E3.webp",
+    gradient: "linear-gradient(135deg, #6a2410 0%, #0d1b24 100%)",
+    icon: <Watch className="h-8 w-8" />,
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    github: "",
+    demoUrl: null,
+    live: "https://watch-e3.vercel.app/",
     isFrontendOnly: true,
   },
 ];
