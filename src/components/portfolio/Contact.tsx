@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MessageCircle, Calendar, Send, Loader2, CheckCircle, AlertCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { SplitWords } from "@/components/portfolio/effects";
 import { useLang } from "@/lib/i18n";
 
 const EMAILJS_SERVICE_ID  = "service_lzzra49";
@@ -32,6 +33,17 @@ export function Contact() {
   const { t } = useLang();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
+  const [projectType, setProjectType] = useState<string | null>(null);
+
+  // Picking a type fills the subject, unless the visitor already typed their own.
+  const pickType = (type: string) => {
+    const next = projectType === type ? null : type;
+    setForm((f) => {
+      const untouched = f.subject === "" || f.subject === projectType;
+      return untouched ? { ...f, subject: next ?? "" } : f;
+    });
+    setProjectType(next);
+  };
 
   const socials = [
     {
@@ -75,6 +87,7 @@ export function Contact() {
       );
       setStatus("success");
       setForm({ name: "", email: "", subject: "", message: "" });
+      setProjectType(null);
       setTimeout(() => setStatus("idle"), 5000);
     } catch (err) {
       console.error("EmailJS error:", JSON.stringify(err));
@@ -104,15 +117,7 @@ export function Contact() {
           >
             {t.contact.eyebrow}
           </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-            viewport={{ once: true, margin: "-80px" }}
-            className="text-white"
-          >
-            {t.contact.heading}
-          </motion.h2>
+          <SplitWords text={t.contact.heading} className="text-white" />
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -245,6 +250,33 @@ export function Contact() {
             className="flex flex-col gap-4 rounded-2xl p-6 md:p-8"
             style={{ background: "#0d1b24", border: "1px solid rgba(255,255,255,0.07)" }}
           >
+            {/* Project type — one tap fills the subject */}
+            <fieldset>
+              <legend className="mb-2 block text-sm font-medium text-white">{t.contact.form.projectTypeLabel}</legend>
+              <div className="flex flex-wrap gap-2">
+                {t.contact.form.projectTypes.map((type) => {
+                  const active = projectType === type;
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      aria-pressed={active}
+                      disabled={status === "loading"}
+                      onClick={() => pickType(type)}
+                      className="rounded-full border px-3.5 py-1.5 text-sm transition-colors duration-200 disabled:opacity-50"
+                      style={
+                        active
+                          ? { background: "#4efdfd", borderColor: "#4efdfd", color: "#080f1a" }
+                          : { background: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.75)" }
+                      }
+                    >
+                      {type}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-white">{t.contact.form.nameLabel}</label>

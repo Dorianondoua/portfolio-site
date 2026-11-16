@@ -483,12 +483,21 @@ const en = {
       send: "Send message",
       success: "Message sent! I'll get back to you within 24h.",
       error: "Something went wrong. Please try again or contact me directly.",
+      projectTypeLabel: "What kind of project?",
+      projectTypes: ["SaaS", "Showcase website", "E-commerce", "Dashboard", "API / Backend", "Other"],
     },
   },
 
   footer: {
     rights: "All rights reserved.",
     builtWith: "Built with React · TypeScript · Tailwind · Framer Motion",
+    backToTop: "Back to top",
+  },
+
+  fx: {
+    cursorView: "View",
+    whatsapp: "Chat on WhatsApp",
+    loading: "Loading",
   },
 };
 
@@ -969,12 +978,21 @@ const fr: Dict = {
       send: "Envoyer le message",
       success: "Message envoyé ! Je vous réponds sous 24h.",
       error: "Une erreur est survenue. Réessayez ou contactez-moi directement.",
+      projectTypeLabel: "Quel type de projet ?",
+      projectTypes: ["SaaS", "Site vitrine", "E-commerce", "Dashboard", "API / Backend", "Autre"],
     },
   },
 
   footer: {
     rights: "Tous droits réservés.",
     builtWith: "Conçu avec React · TypeScript · Tailwind · Framer Motion",
+    backToTop: "Haut de page",
+  },
+
+  fx: {
+    cursorView: "Voir",
+    whatsapp: "Discuter sur WhatsApp",
+    loading: "Chargement",
   },
 };
 

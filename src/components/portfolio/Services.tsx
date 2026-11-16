@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Globe, LayoutDashboard, PenTool, Server } from "lucide-react";
 import { SpotlightCard } from "@/components/portfolio/premium";
+import { SplitWords } from "@/components/portfolio/effects";
+import { MotionLink } from "@/components/portfolio/SiteLink";
 import { useLang } from "@/lib/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -41,15 +43,7 @@ export function Services() {
           >
             {t.services.eyebrow}
           </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-            viewport={{ once: true, margin: "-80px" }}
-            className="text-white"
-          >
-            {t.services.heading}
-          </motion.h2>
+          <SplitWords text={t.services.heading} className="text-white" />
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -135,8 +129,8 @@ export function Services() {
           viewport={{ once: true, margin: "-80px" }}
           className="mt-12 flex justify-center"
         >
-          <motion.a
-            href="#contact"
+          <MotionLink
+            to="/contact"
             className="rounded-lg px-8 py-3.5 text-sm font-semibold text-[#080f1a]"
             style={{ background: "linear-gradient(90deg, #156e6e, #4efdfd)" }}
             whileHover={{
@@ -147,7 +141,7 @@ export function Services() {
             whileTap={{ scale: 0.97 }}
           >
             {t.services.cta}
-          </motion.a>
+          </MotionLink>
         </motion.div>
       </div>
     </section>

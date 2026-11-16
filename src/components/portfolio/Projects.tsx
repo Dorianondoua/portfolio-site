@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight, Heart, BookOpen, Wallet, Wheat, IceCream, ShoppingBag, Watch } from "lucide-react";
 import { SpotlightCard } from "@/components/portfolio/premium";
+import { ClipReveal, SplitWords } from "@/components/portfolio/effects";
+import { MotionLink } from "@/components/portfolio/SiteLink";
 import { useLang } from "@/lib/i18n";
 import { getLenis } from "@/hooks/use-lenis";
 import type { Dict } from "@/lib/translations";
@@ -477,8 +479,8 @@ function CaseStudyModal({ project: p, ui, onClose }: { project: Project; ui: Pro
             <p className="mb-4 text-sm" style={{ color: "rgba(255,255,255,0.45)" }}>
               {ui.interested}
             </p>
-            <motion.a
-              href="#contact"
+            <MotionLink
+              to="/contact"
               onClick={onClose}
               className="inline-flex items-center gap-2 rounded-lg px-8 py-3.5 text-sm font-semibold text-[#080f1a]"
               style={{ background: "linear-gradient(90deg, #156e6e, #4efdfd)" }}
@@ -487,7 +489,7 @@ function CaseStudyModal({ project: p, ui, onClose }: { project: Project; ui: Pro
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
               {ui.startProject}
-            </motion.a>
+            </MotionLink>
           </div>
         </motion.div>
       </div>
@@ -496,7 +498,7 @@ function CaseStudyModal({ project: p, ui, onClose }: { project: Project; ui: Pro
 }
 
 /* ─── Project card (portfolio view) ─── */
-function ProjectCard({ p, ui, onViewCaseStudy }: { p: Project; ui: ProjectsUI; onViewCaseStudy: () => void }) {
+function ProjectCard({ p, ui, cursorLabel, onViewCaseStudy }: { p: Project; ui: ProjectsUI; cursorLabel: string; onViewCaseStudy: () => void }) {
   return (
     <SpotlightCard
       initial={{ opacity: 0, y: 48 }}
@@ -510,9 +512,20 @@ function ProjectCard({ p, ui, onViewCaseStudy }: { p: Project; ui: ProjectsUI; o
     >
       <div className="grid grid-cols-1 md:grid-cols-2">
 
-        {/* Left — laptop mockup on dark bg */}
+        {/* Left — laptop mockup on dark bg; opens the case study */}
         <div
-          className="relative flex items-center justify-center p-8 md:p-10 min-h-75"
+          role="button"
+          tabIndex={0}
+          aria-label={`${ui.viewCaseStudy} — ${p.title}`}
+          data-cursor={cursorLabel}
+          onClick={onViewCaseStudy}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onViewCaseStudy();
+            }
+          }}
+          className="group/mock relative flex min-h-75 cursor-pointer items-center justify-center overflow-hidden p-8 md:p-10"
           style={{
             background: "radial-gradient(ellipse 80% 80% at 50% 50%, #0f1c2b 0%, #080f1a 100%)",
             borderRight: "1px solid rgba(255,255,255,0.05)",
@@ -525,13 +538,15 @@ function ProjectCard({ p, ui, onViewCaseStudy }: { p: Project; ui: ProjectsUI; o
               background: `radial-gradient(ellipse 60% 50% at 50% 80%, ${p.accentColor}08 0%, transparent 70%)`,
             }}
           />
-          <LaptopMockup
-            src={p.coverImage}
-            alt={p.title}
-            gradient={p.gradient}
-            icon={p.icon}
-            accentColor={p.accentColor}
-          />
+          <ClipReveal className="w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/mock:scale-[1.03]">
+            <LaptopMockup
+              src={p.coverImage}
+              alt={p.title}
+              gradient={p.gradient}
+              icon={p.icon}
+              accentColor={p.accentColor}
+            />
+          </ClipReveal>
         </div>
 
         {/* Right — info */}
@@ -671,15 +686,7 @@ export function Projects() {
             >
               {t.projects.eyebrow}
             </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-              viewport={{ once: true, margin: "-80px" }}
-              className="text-white"
-            >
-              {t.projects.heading}
-            </motion.h2>
+            <SplitWords text={t.projects.heading} className="text-white" />
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -699,6 +706,7 @@ export function Projects() {
                 key={p.id}
                 p={p}
                 ui={ui}
+                cursorLabel={t.fx.cursorView}
                 onViewCaseStudy={() => setActiveProject(p)}
               />
             ))}

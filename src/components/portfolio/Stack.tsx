@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { SpotlightCard } from "@/components/portfolio/premium";
+import { SplitWords, LineReveal } from "@/components/portfolio/effects";
 import { useLang } from "@/lib/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -136,7 +137,7 @@ export function Stack() {
     <section id="stack" className="w-full" style={{ background: "#080f1a" }}>
       {/* Separator */}
       <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <div className="h-px w-full" style={{ background: "rgba(78,253,253,0.08)" }} />
+        <LineReveal className="w-full bg-[rgba(78,253,253,0.12)]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-6 py-24 md:px-12">
@@ -153,15 +154,7 @@ export function Stack() {
           >
             {t.stack.eyebrow}
           </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-            viewport={{ once: true, margin: "-80px" }}
-            className="text-white"
-          >
-            {t.stack.heading}
-          </motion.h2>
+          <SplitWords text={t.stack.heading} className="text-white" />
         </div>
 
         {/* Grid */}

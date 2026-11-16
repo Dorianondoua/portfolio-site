@@ -1,40 +1,38 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import Logo from "@/components/branding/Logo";
+import { SiteLink } from "@/components/portfolio/SiteLink";
 import { useLang, LanguageToggle } from "@/lib/i18n";
 
 interface NavLinkDef { label: string; href: string }
 
-function NavLink({ link, className, onClick, isHome }: {
+function NavLink({ link, className, onClick }: {
   link: NavLinkDef;
   className: string;
   onClick?: () => void;
-  isHome: boolean;
 }) {
-  const href = isHome ? link.href : `/${link.href}`;
   return (
-    <a href={href} className={className} onClick={onClick}>
+    <SiteLink href={link.href} className={className} onClick={onClick}>
       {link.label}
-    </a>
+    </SiteLink>
   );
 }
 
 export function PortfolioNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
   const { t } = useLang();
 
+  // Home sections are anchors; Projects and Contact are their own pages.
   const navLinks: NavLinkDef[] = [
     { label: t.nav.links.about,    href: "#about" },
     { label: t.nav.links.stack,    href: "#stack" },
     { label: t.nav.links.workflow, href: "#workflow" },
-    { label: t.nav.links.projects, href: "#projects" },
     { label: t.nav.links.services, href: "#services" },
-    { label: t.nav.links.contact,  href: "#contact" },
+    { label: t.nav.links.projects, href: "/projects" },
+    { label: t.nav.links.contact,  href: "/contact" },
   ];
 
   useEffect(() => {
@@ -72,8 +70,7 @@ export function PortfolioNavbar() {
             <NavLink
               key={link.label}
               link={link}
-              isHome={isHome}
-              className="text-sm transition-colors duration-200 hover:text-[#4efdfd]"
+              className="text-sm transition-colors duration-200 hover:text-[#4efdfd] aria-[current=page]:text-[#4efdfd]"
             />
           ))}
         </nav>
@@ -83,13 +80,13 @@ export function PortfolioNavbar() {
           <LanguageToggle />
 
           {/* CTA */}
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="hidden rounded-lg border px-5 py-2 text-sm font-semibold transition-all duration-200 hover:bg-[#4efdfd] hover:text-[#080f1a] md:inline-flex"
             style={{ borderColor: "rgba(78,253,253,0.5)", color: "#4efdfd" }}
           >
             {t.nav.cta}
-          </a>
+          </Link>
 
           {/* Mobile burger */}
           <button
@@ -117,19 +114,18 @@ export function PortfolioNavbar() {
             <NavLink
               key={link.label}
               link={link}
-              isHome={isHome}
-              className="text-sm font-medium text-white hover:text-[#4efdfd]"
+              className="text-sm font-medium text-white hover:text-[#4efdfd] aria-[current=page]:text-[#4efdfd]"
               onClick={() => setMenuOpen(false)}
             />
           ))}
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="mt-2 rounded-lg border px-5 py-2 text-center text-sm font-semibold"
             style={{ borderColor: "rgba(78,253,253,0.5)", color: "#4efdfd" }}
             onClick={() => setMenuOpen(false)}
           >
             {t.nav.cta}
-          </a>
+          </Link>
         </motion.div>
       )}
       </AnimatePresence>

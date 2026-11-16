@@ -1,6 +1,16 @@
-import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import Logo from "@/components/branding/Logo";
+import { SiteLink } from "@/components/portfolio/SiteLink";
+import { Mask } from "@/components/portfolio/effects";
+import { getLenis } from "@/hooks/use-lenis";
 import { useLang } from "@/lib/i18n";
+
+function backToTop() {
+  const lenis = getLenis();
+  if (lenis) lenis.scrollTo(0, { duration: 1.4, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 const socials = [
   { icon: <Github className="h-4 w-4" />,        href: "https://github.com/DorianOndoua" },
@@ -14,9 +24,9 @@ export function PortfolioFooter() {
   const links = [
     { label: t.nav.links.about,    href: "#about" },
     { label: t.nav.links.stack,    href: "#stack" },
-    { label: t.nav.links.projects, href: "#projects" },
     { label: t.nav.links.services, href: "#services" },
-    { label: t.nav.links.contact,  href: "#contact" },
+    { label: t.nav.links.projects, href: "/projects" },
+    { label: t.nav.links.contact,  href: "/contact" },
   ];
 
   return (
@@ -28,21 +38,21 @@ export function PortfolioFooter() {
         <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
 
           {/* Logo */}
-          <a href="#">
+          <Link to="/">
             <Logo size={18} />
-          </a>
+          </Link>
 
           {/* Nav */}
           <nav className="flex flex-wrap justify-center gap-6">
             {links.map((l) => (
-              <a
+              <SiteLink
                 key={l.label}
                 href={l.href}
                 className="text-sm transition-colors hover:text-[#4efdfd]"
                 style={{ color: "rgba(255,255,255,0.45)" }}
               >
                 {l.label}
-              </a>
+              </SiteLink>
             ))}
           </nav>
 
@@ -65,6 +75,27 @@ export function PortfolioFooter() {
               </a>
             ))}
           </div>
+        </div>
+
+        {/* Big wordmark */}
+        <div className="mt-16 flex items-end justify-between gap-6">
+          <p
+            className="font-display leading-[0.85] whitespace-nowrap text-white select-none"
+            style={{ fontSize: "clamp(30px, 7.5vw, 128px)", letterSpacing: "-0.04em" }}
+            aria-hidden
+          >
+            <Mask>SHADOWSOD</Mask>{" "}
+            <Mask delay={0.08} innerClassName="text-gradient">DEV</Mask>
+          </p>
+          <button
+            type="button"
+            onClick={backToTop}
+            aria-label={t.footer.backToTop}
+            className="mb-2 hidden h-14 w-14 shrink-0 items-center justify-center rounded-full border text-white/70 transition-colors duration-200 hover:border-[#4efdfd] hover:text-[#4efdfd] md:flex"
+            style={{ borderColor: "rgba(255,255,255,0.15)" }}
+          >
+            <ArrowUp className="h-5 w-5" />
+          </button>
         </div>
 
         {/* Bottom */}

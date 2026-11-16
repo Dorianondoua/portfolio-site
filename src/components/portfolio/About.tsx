@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Zap, Code2, Layers, Shield } from "lucide-react";
 import { SpotlightCard } from "@/components/portfolio/premium";
+import { SplitWords } from "@/components/portfolio/effects";
 import { useLang, Rich } from "@/lib/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -37,15 +38,7 @@ export function About() {
               {t.about.eyebrow}
             </motion.p>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-              viewport={{ once: true, margin: "-80px" }}
-              className="mb-6 text-white"
-            >
-              {t.about.heading}
-            </motion.h2>
+            <SplitWords text={t.about.heading} className="mb-6 text-white" />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}

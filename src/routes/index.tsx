@@ -4,11 +4,10 @@ import { PortfolioHero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Stack } from "@/components/portfolio/Stack";
 import { Workflow } from "@/components/portfolio/Workflow";
-import { Projects } from "@/components/portfolio/Projects";
 import { Services } from "@/components/portfolio/Services";
-import { Contact } from "@/components/portfolio/Contact";
 import { PortfolioFooter } from "@/components/portfolio/Footer";
 import { PortfolioNavbar } from "@/components/portfolio/Navbar";
+import { TechMarquee } from "@/components/portfolio/effects";
 import { GrainOverlay } from "@/components/portfolio/premium";
 
 export const Route = createFileRoute("/")({
@@ -37,12 +36,11 @@ function Index() {
     <main className="min-h-screen" style={{ background: "#080f1a" }}>
       <PortfolioNavbar />
       <PortfolioHero />
+      <TechMarquee />
       <About />
       <Stack />
       <Workflow />
-      <Projects />
       <Services />
-      <Contact />
       <PortfolioFooter />
       <GrainOverlay />
     </main>

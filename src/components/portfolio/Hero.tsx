@@ -2,6 +2,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { useRef } from "react";
 import { Magnetic } from "@/components/portfolio/premium";
+import { Mask, useDepth, useIntroReady, usePointerDepth } from "@/components/portfolio/effects";
+import { MotionLink } from "@/components/portfolio/SiteLink";
 import { useLang } from "@/lib/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -23,6 +25,12 @@ export function PortfolioHero() {
   const textY       = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const photoY      = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  // Entrance waits for the preloader curtain; layers drift with the pointer.
+  const ready = useIntroReady();
+  const pointer = usePointerDepth(heroRef);
+  const orbDepth = useDepth(pointer, -40);
+  const photoDepth = useDepth(pointer, 22);
 
   return (
     <section
@@ -49,6 +57,7 @@ export function PortfolioHero() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
         style={{ y: orbY, willChange: "transform" }}
       >
+        <motion.div className="absolute inset-0" style={orbDepth}>
         {/* Orb top-right */}
         <motion.div
           className="absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full"
@@ -71,6 +80,7 @@ export function PortfolioHero() {
           animate={{ scale: [1, 1.08, 1], opacity: [0.4, 0.8, 0.4] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
         />
+        </motion.div>
       </motion.div>
 
       {/* ── Layer 3: Dot grid (medium parallax) ── */}
@@ -96,7 +106,7 @@ export function PortfolioHero() {
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.5, ease: EASE }}
             className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold"
             style={{ borderColor: "rgba(78,253,253,0.3)", color: "#4efdfd", background: "rgba(78,253,253,0.06)" }}
@@ -105,23 +115,24 @@ export function PortfolioHero() {
             {t.hero.badge}
           </motion.div>
 
-          {/* Name */}
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
+          {/* Name — each line rises from behind a mask */}
+          <h1
             className="text-white"
             style={{ fontSize: "clamp(40px, 5.5vw, 72px)" }}
+            aria-label="Dorian Ondoua"
           >
-            Dorian
-            <br />
-            <span className="text-gradient">Ondoua</span>
-          </motion.h1>
+            <span aria-hidden className="block">
+              <Mask play={ready} delay={0.05}>Dorian</Mask>
+            </span>
+            <span aria-hidden className="block">
+              <Mask play={ready} delay={0.15} innerClassName="text-gradient">Ondoua</Mask>
+            </span>
+          </h1>
 
           {/* Role */}
           <motion.p
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, delay: 0.22, ease: EASE }}
             className="mt-3 text-base font-medium md:text-lg"
             style={{ color: "rgba(255,255,255,0.6)" }}
@@ -132,7 +143,7 @@ export function PortfolioHero() {
           {/* Tagline */}
           <motion.p
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, delay: 0.34, ease: EASE }}
             className="mt-4 max-w-md text-sm leading-relaxed md:text-base"
             style={{ color: "rgba(255,255,255,0.45)" }}
@@ -143,13 +154,13 @@ export function PortfolioHero() {
           {/* CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, delay: 0.44, ease: EASE }}
             className="mt-8 flex flex-wrap gap-3"
           >
             <Magnetic>
-              <motion.a
-                href="#projects"
+              <MotionLink
+                to="/projects"
                 className="rounded-lg px-6 py-3 text-sm font-semibold text-[#080f1a]"
                 style={{ background: "#4efdfd" }}
                 whileHover={{ scale: 1.04, boxShadow: "0 0 28px rgba(78,253,253,0.4)" }}
@@ -157,11 +168,11 @@ export function PortfolioHero() {
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
               >
                 {t.hero.ctaProjects}
-              </motion.a>
+              </MotionLink>
             </Magnetic>
             <Magnetic>
-              <motion.a
-                href="#contact"
+              <MotionLink
+                to="/contact"
                 className="rounded-lg border px-6 py-3 text-sm font-semibold text-white"
                 style={{ borderColor: "rgba(255,255,255,0.2)" }}
                 whileHover={{ borderColor: "#4efdfd", color: "#4efdfd", scale: 1.04 }}
@@ -169,14 +180,14 @@ export function PortfolioHero() {
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
               >
                 {t.hero.ctaContact}
-              </motion.a>
+              </MotionLink>
             </Magnetic>
           </motion.div>
 
           {/* Social links */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={ready ? { opacity: 1 } : undefined}
             transition={{ duration: 0.6, delay: 0.56 }}
             className="mt-6 flex items-center gap-4"
           >
@@ -214,7 +225,7 @@ export function PortfolioHero() {
           {/* Photo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={ready ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: 0.85, delay: 0.2, ease: EASE }}
             whileHover={{ scale: 1.02, transition: { type: "spring", stiffness: 200, damping: 24 } }}
             className="relative"
@@ -230,13 +241,15 @@ export function PortfolioHero() {
               animate={{ opacity: [0.5, 0.8, 0.5] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             />
-            <PhotoFrame />
+            <motion.div style={photoDepth}>
+              <PhotoFrame />
+            </motion.div>
           </motion.div>
 
           {/* Stats grid */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, delay: 0.5, ease: EASE }}
             className="grid w-full max-w-xs grid-cols-2 gap-3"
           >
@@ -249,7 +262,7 @@ export function PortfolioHero() {
                   border: "1px solid rgba(78,253,253,0.12)",
                 }}
                 initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                animate={ready ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 0.5, delay: 0.55 + i * 0.08, ease: EASE }}
                 whileHover={{
                   background: "rgba(78,253,253,0.07)",
@@ -273,7 +286,7 @@ export function PortfolioHero() {
       {/* Scroll hint */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={ready ? { opacity: 1 } : undefined}
         transition={{ delay: 1.4, duration: 0.6 }}
         className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1"
         style={{ color: "rgba(255,255,255,0.25)" }}

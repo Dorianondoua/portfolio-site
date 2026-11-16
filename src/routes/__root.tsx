@@ -10,6 +10,7 @@ import {
 import { MotionConfig } from "framer-motion";
 import { useLenis } from "@/hooks/use-lenis";
 import { LanguageProvider } from "@/lib/i18n";
+import { CustomCursor, Preloader, WhatsAppFab } from "@/components/portfolio/effects";
 import { OG_IMAGE, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from "@/lib/site";
 
 import appCss from "../styles.css?url";
@@ -148,7 +149,10 @@ function RootComponent() {
         {/* reducedMotion="user": framer-motion drops transforms when the OS asks for less motion */}
         <MotionConfig reducedMotion="user">
           <SmoothScrollProvider />
+          <Preloader />
+          <CustomCursor />
           <Outlet />
+          <WhatsAppFab />
         </MotionConfig>
       </LanguageProvider>
     </QueryClientProvider>
