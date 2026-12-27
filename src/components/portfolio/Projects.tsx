@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight, Heart, BookOpen, Wallet, Wheat, IceCream, ShoppingBag, Watch } from "lucide-react";
+import { X, ArrowUpRight, Heart, BookOpen, Wallet, Wheat, IceCream, ShoppingBag, Watch, Smartphone } from "lucide-react";
 import { SpotlightCard } from "@/components/portfolio/premium";
 import { ClipReveal, SplitWords } from "@/components/portfolio/effects";
 import { MotionLink } from "@/components/portfolio/SiteLink";
@@ -138,6 +138,20 @@ const projectStatic: ProjectStatic[] = [
     github: "",
     demoUrl: null,
     live: "https://watch-e3.vercel.app/",
+    isFrontendOnly: true,
+  },
+  {
+    id: "duophone",
+    index: "08",
+    title: "iPhone Duo Concept",
+    accentColor: "#a9c7ff",
+    coverImage: "/logo/DUO-PHONE.webp",
+    gradient: "linear-gradient(135deg, #1c2a4a 0%, #0d1b24 100%)",
+    icon: <Smartphone className="h-8 w-8" />,
+    stack: ["Next.js", "React", "TypeScript", "Three.js", "GSAP", "Remotion", "Vercel"],
+    github: "",
+    demoUrl: null,
+    live: "https://duo-phone-sod.vercel.app/",
     isFrontendOnly: true,
   },
 ];

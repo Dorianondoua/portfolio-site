@@ -458,6 +458,37 @@ const en = {
           "Frontend-only showcase: no backend, payment flow, or business logic",
         ],
       },
+      duophone: {
+        label: "3D product concept",
+        tagline: "Opens like a book. Closes like an iPhone.",
+        description:
+          "iPhone Duo is an interactive landing page concept for a foldable iPhone, with a draggable 3D device that unfolds on scroll, GSAP-driven storytelling across 12 chapters, tech specs, pricing, and an FAQ.",
+        metrics: ["Interactive 3D model", "12 scroll chapters", "Motion-safe mode"],
+        overview:
+          "iPhone Duo is an unofficial design concept: an Apple-style product page for an imagined book-style foldable iPhone. I rebuilt it in Next.js from Sergei Chyrkov's original concept and tutorial, combining a real-time Three.js device, scroll-linked GSAP animation, and a product video rendered with Remotion.",
+        challenge:
+          "Recreate the polish of a flagship product launch in the browser: a 3D phone that rotates and unfolds smoothly as you scroll, a long narrative page that stays fluid on every device, and animations that respect users who prefer reduced motion.",
+        goals: [
+          "Make the fold the hero, with a 3D device you can drag to rotate and scroll to unfold",
+          "Tell the product story in 12 chapters, from display and design to cameras, chip, and battery",
+          "Keep scroll-driven animation smooth while a WebGL scene is running",
+          "Add a full tech specs table, pricing with availability, and an FAQ",
+          "Respect accessibility with a motion toggle and a skip-to-content link",
+        ],
+        process: [
+          { title: "3D scene", desc: "Set up the foldable device in Three.js with drag-to-rotate controls and a fold animation bound to scroll progress." },
+          { title: "Scroll storytelling", desc: "Choreographed the 12 chapters with GSAP ScrollTrigger: reveals, pinned sections, and the unfold sequence." },
+          { title: "Product video", desc: "Produced the \"In motion\" product film in code with Remotion, so it stays consistent with the page's art direction." },
+          { title: "Content & accessibility", desc: "Built the specs, pricing, timeline, and FAQ sections, plus a motion toggle and a skip link." },
+          { title: "Deployment", desc: "Optimised WebP assets and deployed the site on Vercel." },
+        ],
+        results: [
+          "Live on duo-phone-sod.vercel.app",
+          "Real-time 3D device that rotates and unfolds as you scroll",
+          "Long-form product page with specs, pricing, and FAQ",
+          "Unofficial concept, not affiliated with Apple; original design by Sergei Chyrkov",
+        ],
+      },
     },
   },
 
@@ -951,6 +982,37 @@ const fr: Dict = {
           "Quatre séries de montres présentées dans un carrousel produit",
           "Galerie vidéo et section éditoriale « Timeless collection »",
           "Vitrine 100 % frontend : sans backend, paiement ni logique métier",
+        ],
+      },
+      duophone: {
+        label: "Concept produit 3D",
+        tagline: "S'ouvre comme un livre. Se ferme comme un iPhone.",
+        description:
+          "iPhone Duo est un concept de landing page interactive pour un iPhone pliable, avec un appareil 3D manipulable qui se déplie au défilement, une narration animée avec GSAP en 12 chapitres, une fiche technique, les prix et une FAQ.",
+        metrics: ["Modèle 3D interactif", "12 chapitres au défilement", "Mode mouvement réduit"],
+        overview:
+          "iPhone Duo est un concept de design non officiel : une page produit dans l'esprit d'Apple pour un iPhone pliable imaginaire, au format livre. Je l'ai reconstruite en Next.js d'après le concept et le tutoriel originaux de Sergei Chyrkov, en associant un appareil Three.js en temps réel, des animations GSAP liées au défilement et une vidéo produit générée avec Remotion.",
+        challenge:
+          "Retrouver dans le navigateur la finition d'un lancement de produit phare : un téléphone 3D qui pivote et se déplie avec fluidité au défilement, une longue page narrative qui reste fluide sur tous les appareils, et des animations qui respectent les utilisateurs préférant réduire les mouvements.",
+        goals: [
+          "Faire du pliage la star, avec un appareil 3D à faire pivoter à la souris et à déplier au défilement",
+          "Raconter le produit en 12 chapitres, de l'écran et du design aux caméras, à la puce et à la batterie",
+          "Garder des animations au défilement fluides pendant qu'une scène WebGL tourne",
+          "Ajouter une fiche technique complète, les prix avec la disponibilité et une FAQ",
+          "Soigner l'accessibilité avec un interrupteur d'animations et un lien d'accès direct au contenu",
+        ],
+        process: [
+          { title: "Scène 3D", desc: "Mise en place de l'appareil pliable dans Three.js, avec rotation au glisser et animation de pliage liée à la progression du défilement." },
+          { title: "Narration au défilement", desc: "Chorégraphie des 12 chapitres avec GSAP ScrollTrigger : apparitions, sections épinglées et séquence de dépliage." },
+          { title: "Vidéo produit", desc: "Réalisation en code du film « In motion » avec Remotion, dans la même direction artistique que la page." },
+          { title: "Contenu et accessibilité", desc: "Développement des sections fiche technique, prix, calendrier et FAQ, avec un interrupteur d'animations et un lien d'évitement." },
+          { title: "Mise en ligne", desc: "Optimisation des visuels en WebP et déploiement du site sur Vercel." },
+        ],
+        results: [
+          "En ligne sur duo-phone-sod.vercel.app",
+          "Appareil 3D en temps réel qui pivote et se déplie au défilement",
+          "Page produit longue avec fiche technique, prix et FAQ",
+          "Concept non officiel, sans lien avec Apple ; design original de Sergei Chyrkov",
         ],
       },
     },
